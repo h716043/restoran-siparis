@@ -28,3 +28,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# C# Desktop Setup & Manager build outputs
+desktop-csharp/**/bin/
+desktop-csharp/**/obj/
+desktop-csharp/artifacts/
+desktop-csharp/src/RestoranPOS.Setup/Payload/
+desktop-csharp/Dagitim_Paketi_v*/
+desktop-csharp/*.zip
+desktop-csharp/.vs/

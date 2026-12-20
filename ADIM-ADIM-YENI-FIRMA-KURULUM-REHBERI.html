@@ -279,36 +279,32 @@
     <div id="adim-2" class="step-card">
       <div class="step-header">
         <span class="step-badge">2. ADIM</span>
-        <h2 class="step-title">Yeni PC'de Klasörü Kurma, Başlatma ve WhatsApp QR Eşleştirme</h2>
+        <h2 class="step-title">Yeni PC'de C# Kurulum Sihirbazı ile Kurma &amp; WhatsApp QR Eşleştirme</h2>
+      </div>
+      <div class="alert" style="margin-bottom:14px;">
+        🚀 <strong>Önerilen Tek Dosya Kurulum:</strong> Artık tüm kurulum ve günlük yönetim C# (.NET Masaüstü) arayüzünden tek tıkla yapılır! Klasör veya ZIP içindeki <strong><code>RestoranPOS_Kurulum_Setup.exe</code></strong> dosyasını çalıştırmanız yeterlidir.
       </div>
       <ol>
         <li>
-          Bu klasörün içindeki <strong><code>restoran-siparis-yeni-firma</code></strong> klasörünü yeni bilgisayarda <code>C:\restoran-siparis</code> (veya Masaüstü) konumuna kopyalayın.
-        </li>
-        <li>
-          Klasörün içindeki <strong><code>1-YENI-PC-KURULUM.bat</code></strong> (veya <code>KURULUM-YENI-PC.bat</code>) dosyasına çift tıklayın:
+          Paket içindeki <strong><code>RestoranPOS_Kurulum_Setup.exe</code></strong> kurulum sihirbazına çift tıklayın:
           <ul>
-            <li>Bilgisayarda Node.js kurulu olup olmadığını denetler (yoksa otomatik kurmayı dener veya indirme sayfasını açar).</li>
-            <li>Gerekli tüm paketleri (<code>npm install</code>) internetten indirip kurar.</li>
-            <li>Temiz <code>data/</code> ve <code>data/whatsapp_auth/</code> klasörlerini oluşturur ve Masaüstüne <strong>"Restoran POS ve WhatsApp Başlat"</strong> kısayolunu ekler.</li>
-            <li><em>Not: Bu işlem sadece ilk kurulumda 1 kez yapılır.</em></li>
+            <li>Hedef klasörü seçin (Varsayılan: <code>C:\RestoranPOS</code>) ve <strong><code>IS_NEW_FIRMA_PACKAGE=true</code></strong> (Veri İzolasyonu) kutucuğunun işaretli olduğundan emin olun; isterseniz Turso URL/Token bilgilerinizi şimdiden girebilirsiniz.</li>
+            <li>Sihirbaz gömülü uygulama paketini ve hazır production derlemesini (<code>.next</code>) otomatik çıkartır; Node.js eksikse kurar ve gerekirse <code>npm install</code> adımını tamamlar.</li>
+            <li>Masaüstüne <strong>RestoranPOS Yönetim &amp; Kasa</strong> ve <strong>RestoranPOS Kontrol Merkezi</strong> kısayollarını ekler, Windows açılışında gizli başlatmayı ve uyku kilidini aktif eder, Port <code>5439</code> LAN iznini ayarlar.</li>
           </ul>
         </li>
         <li>
-          Kurulum bitince <strong><code>2-SISTEMI-BASLAT.bat</code></strong> (veya <code>BASLAT.bat</code>) dosyasına çift tıklayın:
+          Kurulum bitince çıkan <strong>"▶️ Sistemi Başlat &amp; Yönetimi Aç"</strong> butonuna veya Masaüstündeki <strong><code>RestoranPOS.exe</code></strong> kısayoluna çift tıklayın:
           <ul>
-            <li>Siyah terminal ekranında <strong>WhatsApp QR Servisi (Port 3001)</strong> ve <strong>Restoran Sunucusu (Port 5439)</strong> aynı anda başlar.</li>
-            <li>Siyah ekranda beliren <strong>WhatsApp QR Kodunu</strong> yeni firmanın şirket telefonundan <em>WhatsApp &rarr; Ayarlar &rarr; Bağlı Cihazlar &rarr; Cihaz Bağla</em> diyerek okutun. Ekranda <code>✅ WHATSAPP BAĞLANTISI AKTİF!</code> yazısını gördüğünüzde artık 6 haneli OTP doğrulama kodları ve sipariş onay mesajları bu numaradan ücretsiz gidecektir.</li>
-            <li>Tarayıcıda otomatik olarak <code>http://localhost:5439/admin</code> (Yönetici Paneli) açılacaktır (Varsayılan Admin Şifresi: <code>admin1234</code>, Mutfak Şifresi: <code>1234</code>).</li>
+            <li>Sağ üst köşede yarı-şeffaf <strong>Canlı Sunucu Durum Kutucuğu</strong>, saat yanında sistem tepsisi ikonu ve arka planda siyah penceresiz <strong>Port 3001 (WhatsApp QR)</strong> + <strong>Port 5439 (RestoranPOS)</strong> servisleri başlar.</li>
+            <li>Tarayıcıdan <code>http://localhost:3001</code> adresinde beliren <strong>WhatsApp QR Kodunu</strong> restoranın telefonundan (<em>WhatsApp &rarr; Bağlı Cihazlar &rarr; Cihaz Bağla</em>) okutun.</li>
+            <li><code>http://localhost:5439/admin</code> (Varsayılan Admin Şifresi: <code>admin1234</code>, Mutfak Şifresi: <code>1234</code>) otomatik açılacaktır.</li>
           </ul>
-        </li>
-        <li>
-          Kasa bilgisayarının gün içinde uyku moduna geçmemesi ve elektrik gidip geldiğinde sistemin kendi kendine açılması için bir kez <strong><code>3-OTOMATIK-BASLATMA-KUR.bat</code></strong> dosyasına çift tıklayın.
         </li>
       </ol>
 
       <div class="alert">
-        ✅ <strong>%100 Veri İzolasyonu Garantisi:</strong> Bu paketin içindeki <code>.env.local</code> dosyasında <code>IS_NEW_FIRMA_PACKAGE=true</code> ayarı aktiftir ve eski firmanın veritabanı/WhatsApp oturumu temizlenmiştir. Yeni firma kendi Turso veritabanını girene kadar tamamen kendi yerel bilgisayarında bağımsız çalışır; eski firmanın siparişleriyle asla karışmaz!
+        ✅ <strong>%100 Veri İzolasyonu Garantisi:</strong> <code>.env.local</code> içindeki <code>IS_NEW_FIRMA_PACKAGE=true</code> ayarı ve temiz <code>data/</code> dizini sayesinde yeni firma, kendi Turso veritabanını girene kadar tamamen kendi yerel bilgisayarında bağımsız çalışır.
       </div>
     </div>
 
@@ -650,13 +646,11 @@ git push -u origin main</pre>
         </tbody>
       </table>
 
-      <h3 style="margin-top:22px;">Klasör İçindeki Hazır (.bat) Bakım ve Yönetim Araçları</h3>
+      <h3 style="margin-top:22px;">C# Kontrol Merkezi &amp; Klasör İçindeki Hazır Bakım Araçları</h3>
       <ul>
-        <li><code>1-YENI-PC-KURULUM.bat</code> (veya <code>KURULUM-YENI-PC.bat</code>) &rarr; Yeni bilgisayarda ilk kez kurulum yapar, paketleri yükler ve masaüstü kısayolu oluşturur.</li>
-        <li><code>2-SISTEMI-BASLAT.bat</code> (veya <code>BASLAT.bat</code>) &rarr; Restoran sunucusunu (Port 5439) ve WhatsApp QR servisini (Port 3001) başlatır.</li>
-        <li><code>3-OTOMATIK-BASLATMA-KUR.bat</code> (veya <code>OTOMATIK-BASLATMA-KUR.bat</code>) &rarr; Windows açılışında otomatik başlatma ve uyku modu engelleme kurar.</li>
-        <li><code>4-WHATSAPP-NUMARA-DEGISTIR-SIFIRLA.bat</code> &rarr; WhatsApp numarasını değiştirmek istediğinizde eski oturumu silip yeni QR kod çıkartır.</li>
-        <li><code>5-TUM-VERILERI-SIFIRLA-YENI-RESTORAN.bat</code> &rarr; Test siparişlerini silip veritabanını yeni restoran için sıfırlar.</li>
+        <li><code>RestoranPOS_Kurulum_Setup.exe</code> &rarr; Gömülü paketli C# Kurulum Sihirbazı (temiz kurulum veya ayar/veri koruyarak güncelleme, yedekleme, kısayollar ve otomatik başlatma).</li>
+        <li><code>RestoranPOS.exe</code> &rarr; C# Sistem Tepsisi, Sağ Üst Canlı Durum Kutucuğu ve Bakım Kontrol Merkezi (Başlat/Durdur/Yeniden Başlat, WhatsApp QR sıfırlama, yedekli veritabanı sıfırlama, <code>.env.local</code> editörü ve canlı <code>sistem.log</code> izleyici).</li>
+        <li>Yedek betikler (<code>1-YENI-PC-KURULUM.bat</code>, <code>2-SISTEMI-BASLAT.bat</code>, <code>3-OTOMATIK-BASLATMA-KUR.bat</code>, <code>4-WHATSAPP-NUMARA-DEGISTIR-SIFIRLA.bat</code>, <code>5-TUM-VERILERI-SIFIRLA-YENI-RESTORAN.bat</code>) ayrıca klasör içinde tutulmaktadır.</li>
       </ul>
     </div>
 

@@ -632,45 +632,29 @@
           </div>
 
           <div class="step-item">
-            <strong class="title">ADIM 2: Proje Klasörünü Yeni Bilgisayara Kopyalayın</strong>
+            <strong class="title">ADIM 2: C# Tek Dosya Kurulum Sihirbazını Çalıştırın (RestoranPOS_Kurulum_Setup.exe)</strong>
             <p>
-              Hazır dağıtım paketindeki <code class="inline">restoran-siparis-yeni-firma</code> klasörünü yeni bilgisayarda <code class="inline">C:\restoran-siparis</code> (veya Masaüstü) konumuna kopyalayın.
+              Dağıtım paketindeki <code class="inline">RestoranPOS_Kurulum_Setup.exe</code> dosyasına çift tıklayın (veya manuel kurulum için <code class="inline">restoran-siparis-yeni-firma</code> klasörünü <code class="inline">C:\RestoranPOS</code> konumuna kopyalayın):
             </p>
+            <ol>
+              <li>Hedef klasörü seçin (Varsayılan: <code class="inline">C:\RestoranPOS</code>) ve yeni firma için <strong>IS_NEW_FIRMA_PACKAGE=true</strong> kutucuğunu işaretli bırakın.</li>
+              <li>Sihirbaz gömülü uygulama paketini + hazır <code class="inline">.next</code> derlemesini çıkartır, Node.js kontrolü yapar ve gerekirse <code class="inline">npm install</code> işlemini tamamlar.</li>
+              <li>Masaüstüne <strong>RestoranPOS Yönetim &amp; Kasa</strong> ve <strong>RestoranPOS Kontrol Merkezi</strong> (<code class="inline">RestoranPOS.exe</code>) kısayollarını ekler, Windows başlangıcını, uyku kilidini ve Port 5439 LAN güvenlik duvarı iznini otomatik ayarlar.</li>
+            </ol>
             <div class="alert alert-warn">
-              <strong>⚠️ Önemli Veri İzolasyonu Notu:</strong> Eğer çalışan mevcut bir restoranın klasörünü USB ile başka bir firmaya kopyalıyorsanız, kopyaladığınız klasörün içindeki <code class="inline">data</code> klasörünü (eski siparişler ve eski WhatsApp oturumu) mutlaka silin veya klasör içindeki <code class="inline">5-TUM-VERILERI-SIFIRLA-YENI-RESTORAN.bat</code> dosyasına çift tıklayın.
+              <strong>⚠️ Veri İzolasyonu &amp; Güncelleme Notu:</strong> Mevcut bir kurulumun üzerine kurarken <em>"Temiz Firma Kurulumu"</em> işaretlenmezse <code class="inline">data/</code> ve <code class="inline">.env.local</code> verileriniz korunur; temiz kurulum işaretlendiğinde ise işlem öncesi otomatik zip yedeği alınır.
             </div>
           </div>
 
           <div class="step-item">
-            <strong class="title">ADIM 3: İlk Kurulum Sihirbazını Çalıştırın (1-YENI-PC-KURULUM.bat veya KURULUM-YENI-PC.bat)</strong>
+            <strong class="title">ADIM 3: C# Başlatıcı &amp; Kontrol Merkezi ile Sistemi Açın (RestoranPOS.exe)</strong>
             <p>
-              Proje klasörünün içindeki <code class="inline">1-YENI-PC-KURULUM.bat</code> (veya <code class="inline">KURULUM-YENI-PC.bat</code>) dosyasına çift tıklayın:
-            </p>
-            <ol>
-              <li>Bilgisayarda Node.js kurulu olup olmadığını otomatik denetler.</li>
-              <li>Gerekli tüm sistem kütüphanelerini (<code class="inline">npm install</code>) internetten indirip kurar.</li>
-              <li>Temiz <code class="inline">data/</code> ve <code class="inline">data/whatsapp_auth/</code> klasörlerini hazırlar.</li>
-              <li>Masaüstüne tek tıkla başlatma kısayolu oluşturur. <em>(Bu adım sadece ilk kurulumda 1 kez yapılır).</em></li>
-            </ol>
-          </div>
-
-          <div class="step-item">
-            <strong class="title">ADIM 4: Sistemi Başlatın (2-SISTEMI-BASLAT.bat veya BASLAT.bat)</strong>
-            <p>
-              Kurulum tamamlandıktan sonra <code class="inline">2-SISTEMI-BASLAT.bat</code> (veya <code class="inline">BASLAT.bat</code>) dosyasına çift tıklayın:
+              Kurulum sonrasında masaüstündeki <strong>RestoranPOS</strong> kısayoluna (veya <code class="inline">2-SISTEMI-BASLAT.bat</code>) çift tıklayın:
             </p>
             <ul>
-              <li>Siyah terminal penceresinde <strong>WhatsApp QR Servisi (Port 3001)</strong> ve <strong>Restoran Sunucusu (Port 5439)</strong> aynı anda başlar.</li>
-              <li>İlk açılışta siyah ekranda beliren <strong>WhatsApp QR Kodunu</strong> restoranın şirket telefonundan (<em>WhatsApp &rarr; Bağlı Cihazlar &rarr; Cihaz Bağla</em>) okutun.</li>
-              <li>Tarayıcınızda otomatik olarak <code class="inline">http://localhost:5439/admin</code> sayfası açılır (Varsayılan Admin Şifresi: <code class="inline">admin1234</code>).</li>
+              <li>Sağ üst köşede cam görünümlü <strong>Canlı Durum Kutucuğu</strong>, saat yanında sistem tepsisi ikonu ve arka planda pencesiz olarak <strong>WhatsApp QR (Port 3001)</strong> + <strong>RestoranPOS (Port 5439)</strong> servisleri başlar.</li>
+              <li>İlk açılışta tarayıcıdan <code class="inline">http://localhost:3001</code> sayfasını açarak <strong>WhatsApp QR Kodunu</strong> okutun ve <code class="inline">http://localhost:5439/admin</code> panelinden ayarlarınızı yapın.</li>
             </ul>
-          </div>
-
-          <div class="step-item">
-            <strong class="title">ADIM 5: Windows Açılışında Otomatik Başlatma ve Uyku Kilidi Kurun (3-OTOMATIK-BASLATMA-KUR.bat)</strong>
-            <p>
-              Kasa bilgisayarında elektrik kesintisi veya yeniden başlatma olduğunda sistemin kasiyer müdahalesi olmadan kendi kendine açılması ve Windows'un uyku moduna geçip siparişleri kaçırmaması için <code class="inline">3-OTOMATIK-BASLATMA-KUR.bat</code> (veya <code class="inline">OTOMATIK-BASLATMA-KUR.bat</code>) dosyasına <strong>1 kez çift tıklamanız yeterlidir</strong>.
-            </p>
           </div>
         </div>
       </section>
@@ -694,6 +678,16 @@
             </tr>
           </thead>
           <tbody>
+            <tr>
+              <td><code class="inline">RestoranPOS_Kurulum_Setup.exe</code><br/><small>(C# Setup Sihirbazı)</small></td>
+              <td>Yeni bilgisayara ilk kurulumda veya güncellemede</td>
+              <td>Gömülü tüm uygulama dosyalarını + hazır <code class="inline">.next</code> derlemesini çıkartır, <code class="inline">.env.local</code> yazar, Node.js/npm kurar, kısayolları ve uyku kilidini ayarlar.</td>
+            </tr>
+            <tr>
+              <td><code class="inline">RestoranPOS.exe</code><br/><small>(C# Tepsi &amp; Kontrol Merkezi)</small></td>
+              <td>Her gün veya bakım / log kontrolünde</td>
+              <td>Port 3001 + Port 5439 servislerini siyah penceresiz arka planda başlatır/durdurur; WhatsApp QR sıfırlama, yedekli DB sıfırlama, LAN link kopyalama ve canlı log sunar.</td>
+            </tr>
             <tr>
               <td><code class="inline">1-YENI-PC-KURULUM.bat</code><br/><small>(veya <code class="inline">KURULUM-YENI-PC.bat</code>)</small></td>
               <td>Yeni bilgisayara ilk kez kurarken (1 kez)</td>

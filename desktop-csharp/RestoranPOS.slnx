@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RestoranPOS.Manager/RestoranPOS.Manager.csproj" />
+    <Project Path="src/RestoranPOS.Setup/RestoranPOS.Setup.csproj" />
+    <Project Path="src/RestoranPOS.Shared/RestoranPOS.Shared.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RestoranPOS.Tests/RestoranPOS.Tests.csproj" />
+  </Folder>
+</Solution>

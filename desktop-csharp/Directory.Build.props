@@ -1,0 +1,11 @@
+<Project>
+  <!-- Tüm C# masaüstü projeleri (Setup, Manager, Shared, Tests) için ortak ayar ve sürüm -->
+  <PropertyGroup>
+    <Version>2.0.0</Version>
+    <Company>YILDIZHAN POS</Company>
+    <Product>RestoranPOS — Sipariş, Mutfak KDS, Garson, Kurye &amp; SambaPOS V5</Product>
+    <AssemblyTitle>RestoranPOS Yönetim ve Kurulum Paketi</AssemblyTitle>
+    <Copyright>Copyright © 2026 YILDIZHAN POS</Copyright>
+    <RollForward>Major</RollForward>
+  </PropertyGroup>
+</Project>
