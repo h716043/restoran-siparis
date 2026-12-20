@@ -913,6 +913,7 @@ TURSO_AUTH_TOKEN=eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9...</pre>
               <li><span class="pill pill-orange">🟠 Yeni Siparişler (#CA6919)</span> : SambaPOS'ta açık adisyonu bulunan dolu masalar (İçindeki tüm sipariş kalemleri, porsiyonları ve toplam adisyon tutarı anlık görünür).</li>
               <li><span class="pill pill-maroon">🧾 Adisyon İstendi (#631816)</span> : SambaPOS'ta hesabı yazdırılmış/kilitlenmiş masalar bordo rozetle vurgulanır.</li>
               <li><strong>Çift Yönlü Masa Kapatma &amp; Taşıma:</strong> Sitedeki Garson veya Mutfak ekranından bir masanın hesabını kapattığınızda veya başka bir masaya taşıdığınızda, SambaPOS'taki açık masa adisyonu da <strong>otomatik olarak kapatılır veya yeni masaya taşınır</strong>!</li>
+              <li><strong>Adisyon Kaynak Durumu (<code class="inline">Kaynak = Online</code>):</strong> Site veya QR üzerinden SambaPOS'a aktarılan tüm adisyonlara otomatik olarak <strong>Ticket State: <code class="inline">Kaynak = Online</code></strong> eklenir; böylece SambaPOS kurallarınızda ve raporlarınızda online siparişleri kolayca ayırt edebilirsiniz.</li>
               <li><strong>POS Modülü Kapalıysa (Pasif):</strong> Hiçbir SQL POS sorgusu yapılmaz; sitenin kendi standart masa adisyonu mantığı çalışmaya devam eder.</li>
             </ul>
           </div>

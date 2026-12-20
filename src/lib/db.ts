@@ -277,7 +277,11 @@ function initSchema(db: DatabaseSync) {
     if (!parsed.whatsappConfig) {
       parsed.whatsappConfig = {
         provider: "custom_gateway",
-        gatewayUrl: "https://restoran-siparis-v55a.onrender.com/send-message",
+        gatewayUrl:
+          process.env.WHATSAPP_GATEWAY_URL ||
+          (process.env.IS_NEW_FIRMA_PACKAGE === "true"
+            ? "http://localhost:3001/send-message"
+            : "https://restoran-siparis-v55a.onrender.com/send-message"),
         gatewayApiKey: "",
         metaPhoneNumberId: "",
         metaAccessToken: "",

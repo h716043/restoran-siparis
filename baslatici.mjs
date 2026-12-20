@@ -8,8 +8,35 @@
  */
 
 import { spawn } from "node:child_process";
+import fs from "node:fs";
 import http from "node:http";
 import https from "node:https";
+import path from "node:path";
+
+// Node.js baslatilirken .env.local dosyasindaki IS_NEW_FIRMA_PACKAGE ve Turso ayarlarini oku
+try {
+  const envLocalPath = path.join(process.cwd(), ".env.local");
+  if (fs.existsSync(envLocalPath)) {
+    const rawEnv = fs.readFileSync(envLocalPath, "utf8");
+    for (const rawLine of rawEnv.split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (!line || line.startsWith("#")) continue;
+      const eqIdx = line.indexOf("=");
+      if (eqIdx <= 0) continue;
+      const key = line.slice(0, eqIdx).trim();
+      let val = line.slice(eqIdx + 1).trim();
+      if (
+        (val.startsWith('"') && val.endsWith('"')) ||
+        (val.startsWith("'") && val.endsWith("'"))
+      ) {
+        val = val.slice(1, -1);
+      }
+      if (key && process.env[key] === undefined) {
+        process.env[key] = val;
+      }
+    }
+  }
+} catch {}
 
 const APP_PORT = 5439;
 const noBrowserOpen = process.argv.includes("--no-open");
@@ -60,6 +87,9 @@ const waProcess = spawn(process.execPath, ["whatsapp-bridge.mjs"], {
   stdio: "inherit",
   cwd: process.cwd(),
   windowsHide: true,
+  env: {
+    ...process.env,
+  },
 });
 
 // 2. Next.js Sunucusunu Port 5439 üzerinde Başlat

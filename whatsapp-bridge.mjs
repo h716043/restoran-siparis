@@ -8,14 +8,44 @@ import http from "node:http";
 import path from "node:path";
 import fs from "node:fs";
 
+// Standalone calistirmada .env.local dosyasindaki IS_NEW_FIRMA_PACKAGE ve Turso ayarlarini oku
+try {
+  const envLocalPath = path.join(process.cwd(), ".env.local");
+  if (fs.existsSync(envLocalPath)) {
+    const rawEnv = fs.readFileSync(envLocalPath, "utf8");
+    for (const rawLine of rawEnv.split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (!line || line.startsWith("#")) continue;
+      const eqIdx = line.indexOf("=");
+      if (eqIdx <= 0) continue;
+      const key = line.slice(0, eqIdx).trim();
+      let val = line.slice(eqIdx + 1).trim();
+      if (
+        (val.startsWith('"') && val.endsWith('"')) ||
+        (val.startsWith("'") && val.endsWith("'"))
+      ) {
+        val = val.slice(1, -1);
+      }
+      if (key && process.env[key] === undefined) {
+        process.env[key] = val;
+      }
+    }
+  }
+} catch {}
+
 const PORT = Number(process.env.PORT || 3001);
 const DB_PATH = path.join(process.cwd(), "data", "restaurant.sqlite");
+const IS_NEW_FIRMA = process.env.IS_NEW_FIRMA_PACKAGE === "true";
 const DEFAULT_TURSO_URL =
   process.env.TURSO_DATABASE_URL ||
-  "libsql://restoran-siparis-h716043.aws-eu-west-1.turso.io";
+  (IS_NEW_FIRMA
+    ? ""
+    : "libsql://restoran-siparis-h716043.aws-eu-west-1.turso.io");
 const DEFAULT_TURSO_TOKEN =
   process.env.TURSO_AUTH_TOKEN ||
-  "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhIjoicnciLCJpYXQiOjE3OTIwMjk4NTksImlkIjoiMDFhMTNkNGQtMTIwMS03MjBmLWJiM2EtMzQwMmMzOTJiMmJiIiwia2lkIjoicU5MRDQ0b2tMUmMzYUVXU1BfUVhTQzk1RUFfLUUzUS1MZmhOVkFKY215ZyIsInJpZCI6ImQwNjhlMzJjLTMzOWYtNDcyZi04NWE5LTZiMDljNzdkNDA5MSJ9.loMcw0-7YNgjdnkq7LW78c4dmIRRobd4eeISokLfSwyAP_QMGRjDi8LKctOWpRPlSwgXdy__t5u8f2ir3_b_Bw";
+  (IS_NEW_FIRMA
+    ? ""
+    : "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhIjoicnciLCJpYXQiOjE3OTIwMjk4NTksImlkIjoiMDFhMTNkNGQtMTIwMS03MjBmLWJiM2EtMzQwMmMzOTJiMmJiIiwia2lkIjoicU5MRDQ0b2tMUmMzYUVXU1BfUVhTQzk1RUFfLUUzUS1MZmhOVkFKY215ZyIsInJpZCI6ImQwNjhlMzJjLTMzOWYtNDcyZi04NWE5LTZiMDljNzdkNDA5MSJ9.loMcw0-7YNgjdnkq7LW78c4dmIRRobd4eeISokLfSwyAP_QMGRjDi8LKctOWpRPlSwgXdy__t5u8f2ir3_b_Bw");
 
 const sentLogIds = new Set();
 
@@ -486,7 +516,7 @@ async function startBridge() {
   // Render.com Free Tier uyku modunu (spin-down) önlemek için her 9 dakikada bir kendi /status uç noktasına ping at
   const selfUrl = (
     process.env.RENDER_EXTERNAL_URL ||
-    "https://restoran-siparis-v55a.onrender.com"
+    (IS_NEW_FIRMA ? "" : "https://restoran-siparis-v55a.onrender.com")
   ).replace(/\/+$/, "");
   if (selfUrl.startsWith("https://")) {
     setInterval(() => {
